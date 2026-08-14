@@ -1,0 +1,329 @@
+/* ===== Music Player ===== */
+
+.player-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 0);
+  width: min(820px, 92vw);
+  z-index: 40;
+  animation: playerFadeIn 0.6s ease 0.4s both;
+}
+
+@keyframes playerFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 68px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(24, 13, 7, 0.94), rgba(12, 6, 3, 0.96));
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: border-color var(--transition);
+}
+
+.player:hover {
+  border-color: var(--line-strong);
+}
+
+/* Cover / Thumbnail */
+.player-cover {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #27160b center/cover no-repeat;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.player-cover:hover {
+  transform: scale(1.04);
+}
+
+.cover-play-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.player-cover:hover .cover-play-icon {
+  opacity: 1;
+}
+
+.cover-play-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+/* Track Info */
+.player-track {
+  min-width: 0;
+}
+
+.track-name {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cream);
+  line-height: 1.3;
+}
+
+.track-station {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.station-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulseGlow 2s ease-in-out infinite;
+  box-shadow: 0 0 6px rgba(245, 165, 36, 0.5);
+  flex-shrink: 0;
+}
+
+/* Progress Row */
+.progress-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.time-display {
+  font-size: 10px;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  color: var(--muted2);
+  text-align: center;
+  user-select: none;
+}
+
+.progress-bar {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: visible;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: inherit;
+  position: relative;
+  z-index: 1;
+  transition: width 0.1s linear;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold2);
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 0 10px rgba(245, 165, 36, 0.4);
+  transition: transform var(--transition);
+  z-index: 2;
+}
+
+.progress-bar:hover .progress-thumb,
+.progress-bar:focus-visible .progress-thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.progress-bar:hover .progress-track {
+  height: 7px;
+}
+
+/* Controls */
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.control-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.control-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Main Play Button */
+.main-btn {
+  width: 52px;
+  height: 52px;
+  background: var(--gold);
+  color: #130a04;
+  border-color: var(--gold2);
+  box-shadow: 0 0 24px rgba(245, 165, 36, 0.28);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.main-btn:hover {
+  background: var(--gold2);
+  box-shadow: 0 0 32px rgba(245, 165, 36, 0.45);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.main-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Volume */
+.volume-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.volume-btn {
+  border: none;
+  background: none;
+  width: 36px;
+  height: 36px;
+}
+
+.volume-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.volume-slider-wrap {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.volume-wrap:hover .volume-slider-wrap,
+.volume-wrap:focus-within .volume-slider-wrap {
+  width: 80px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold2);
+  box-shadow: 0 0 6px rgba(245, 165, 36, 0.4);
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gold2);
+  box-shadow: 0 0 6px rgba(245, 165, 36, 0.4);
+  cursor: pointer;
+}
+
+/* Playlist Toggle (in player) */
+.playlist-toggle-btn {
+  border: none;
+  background: none;
+  width: 36px;
+  height: 36px;
+}
+
+.playlist-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.playlist-toggle-btn:hover {
+  color: var(--gold2);
+}
+
+/* Hidden YouTube Bridge */
+#youtubeBridge {
+  position: fixed;
+  left: -9999px;
+  bottom: -9999px;
+  width: 2px;
+  height: 2px;
+  opacity: 0.001;
+  pointer-events: none;
+}

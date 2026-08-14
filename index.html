@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+
+  <title>Chhat Puja Radio | छठ पूजा गीत — Devotional Music Playlist</title>
+  <meta name="title" content="Chhat Puja Radio | छठ पूजा गीत — Devotional Music Playlist">
+  <meta name="description" content="Listen to beautiful Chhat Puja devotional songs. Enjoy Chhat Geet, traditional Chhath Puja bhajans and the spiritual riverside ghat radio experience.">
+  <meta name="keywords" content="chhath puja, chhat puja, chhat geet, chhath puja songs, chhath puja playlist, chhath geet, छठ पूजा, छठ गीत, chhath puja bhajan, devotional songs, chhath puja radio">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Chhat Puja Radio">
+  <meta name="theme-color" content="#120806">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chhat Puja Radio — छठ पूजा गीत">
+  <meta property="og:description" content="A cinematic devotional radio experience. Listen to Chhat Puja songs beside the sacred riverside ghat at golden sunset.">
+  <meta property="og:locale" content="en_IN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chhat Puja Radio — छठ पूजा गीत">
+  <meta name="twitter:description" content="Listen to beautiful Chhath Puja devotional songs — a spiritual riverside ghat radio experience.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/player.css">
+  <link rel="stylesheet" href="/css/playlist.css">
+  <link rel="stylesheet" href="/css/loading.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Hidden YouTube Player Bridge -->
+  <div id="youtubeBridge" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-diya">
+        <div class="diya-flame"></div>
+        <div class="diya-base"></div>
+      </div>
+      <div class="loading-text">
+        <span class="loading-hindi">छठ पूजा</span>
+        <span class="loading-sub">Preparing your sacred experience...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <main id="app" class="app hidden">
+
+    <!-- Navigation -->
+    <nav id="navigation" class="navigation">
+      <div class="nav-logo">
+        <span class="nav-hindi">छठ पूजा</span>
+        <span class="nav-dot">•</span>
+        <span class="nav-english">Radio</span>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Chhat Puja Radio">
+      <picture>
+        <source media="(max-width: 780px)" srcset="/bg-mobile.jpg">
+        <img class="hero-bg" src="/bg.png" alt="Chhath Puja devotional scene at sunset ghat" id="heroBg">
+      </picture>
+      <div class="hero-overlay"></div>
+      <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    </section>
+
+    <!-- Music Player -->
+    <section id="musicPlayer" class="player-wrap" aria-label="Music player">
+      <div class="player">
+        <button class="player-cover" id="coverButton" type="button" aria-label="Play or pause current song">
+          <div class="cover-play-icon" id="coverPlayIcon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </button>
+
+        <div class="player-track">
+          <div class="track-name" id="trackName">Click Play to Begin...</div>
+          <div class="track-station">
+            <span class="station-dot"></span>
+            Chhat Puja Playlist • छठ गीत
+          </div>
+          <div class="progress-row">
+            <span class="time-display" id="timeNow">0:00</span>
+            <div class="progress-bar" id="progressBar" role="slider" tabindex="0" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-thumb" id="progressThumb"></div>
+              </div>
+            </div>
+            <span class="time-display" id="timeTotal">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="control-btn" id="prevButton" type="button" aria-label="Previous song">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM18 5v14l-9-7 9-7z"/></svg>
+          </button>
+          <button class="control-btn main-btn" id="playButton" type="button" aria-label="Play music">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="control-btn" id="nextButton" type="button" aria-label="Next song">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM6 5v14l9-7-9-7z"/></svg>
+          </button>
+          <div class="volume-wrap" id="volumeWrap">
+            <button class="control-btn volume-btn" id="muteButton" type="button" aria-label="Mute">
+              <svg id="volumeIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+            <div class="volume-slider-wrap" id="volumeSliderWrap">
+              <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <!-- Footer (Fixed at extreme bottom-right of viewport) -->
+  <footer class="site-footer">
+    Creator - Amit
+  </footer>
+
+  <!-- Application Scripts (loaded before YouTube API to register callbacks) -->
+  <script src="/js/particles.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/app.js"></script>
+  <!-- YouTube IFrame API (loaded last so onYouTubeIframeAPIReady is already defined) -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
